@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cornell AI & Blockchain Conference 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:       #060910;
+  --surface:  #0b1018;
+  --surface2: #0f1520;
+  --border:   rgba(0,210,255,0.12);
+  --border2:  rgba(0,210,255,0.06);
+  --cyan:     #00D2FF;
+  --cyan-dim: rgba(0,210,255,0.55);
+  --cyan-glow:rgba(0,210,255,0.1);
+  --white:    #EDF2F7;
+  --muted:    rgba(237,242,247,0.5);
+  --muted2:   rgba(237,242,247,0.25);
+  --red:      #B31B1B;
+  --gold:     #F0C040;
+  --mono:     'Space Mono', monospace;
+  --display:  'Syne', sans-serif;
+  --body:     'IBM Plex Sans', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--body);background:var(--bg);color:var(--white);overflow-x:hidden;cursor:none;}
+
+/* CURSOR — hidden on touch devices */
+#cursor{width:8px;height:8px;border-radius:50%;background:var(--cyan);position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+#cursor-ring{width:30px;height:30px;border-radius:50%;border:1px solid var(--cyan-dim);position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s;}
+@media(hover:none),(pointer:coarse){#cursor,#cursor-ring{display:none;}body{cursor:auto;}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(6,9,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:padding .3s;}
+.nav-logo{display:flex;align-items:center;gap:.9rem;text-decoration:none;}
+.nav-logo-mark{width:32px;height:32px;position:relative;display:flex;align-items:center;justify-content:center;}
+.nav-logo-mark::before{content:'';position:absolute;inset:0;border:1.5px solid var(--cyan);transform:rotate(45deg);}
+.nav-logo-mark span{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--cyan);position:relative;z-index:1;}
+.nav-logo-text{line-height:1.25;}
+.nav-logo-title{font-family:var(--display);font-size:.95rem;font-weight:800;letter-spacing:.05em;color:var(--white);}
+.nav-logo-sub{font-family:var(--mono);font-size:.56rem;color:var(--cyan-dim);letter-spacing:.12em;text-transform:uppercase;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+.nav-links a{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
+.nav-links a:hover{color:var(--cyan);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta-btn{font-family:var(--mono)!important;font-size:.65rem!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--bg)!important;background:var(--cyan)!important;padding:.5rem 1.3rem!important;text-decoration:none!important;border:1px solid var(--cyan)!important;transition:all .2s!important;white-space:nowrap;}
+.nav-cta-btn:hover{background:transparent!important;color:var(--cyan)!important;box-shadow:0 0 24px rgba(0,210,255,.15)!important;}
+.nav-cta-btn::after{display:none!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--white);}
+.mobile-nav{display:none;position:fixed;inset:0;z-index:998;background:rgba(6,9,16,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:2rem;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--white);text-decoration:none;transition:color .2s;}
+.mobile-nav a:hover{color:var(--cyan);}
+.mobile-close{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:var(--white);font-size:1.4rem;cursor:pointer;font-family:var(--mono);}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0 1rem;}
+#particle-canvas{position:absolute;inset:0;z-index:0;}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(0,210,255,.04) 0%,transparent 70%),radial-gradient(ellipse 40% 70% at 85% 90%,rgba(179,27,27,.04) 0%,transparent 60%),linear-gradient(to bottom,transparent 55%,var(--bg) 100%);}
+.hero-overlay::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.025) 2px,rgba(0,0,0,.025) 4px);pointer-events:none;}
+.hero-content{position:relative;z-index:2;text-align:center;padding:6rem 2.5rem 2rem;max-width:1100px;width:100%;margin:0 auto;}
+.hero-tag{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--border);padding:.35rem .9rem;margin-bottom:2rem;background:rgba(0,210,255,.04);animation:fadeUp .8s .2s both;}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 2s infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.hero-h1{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,6.5vw,6rem);line-height:1.05;letter-spacing:-.01em;color:var(--white);animation:fadeUp .8s .4s both;overflow-wrap:break-word;word-break:break-word;}
+.hero-h1 .accent{color:var(--cyan);}
+.hero-h1 .dim{color:var(--muted2);}
+.hero-sub{font-family:var(--mono);font-size:clamp(.65rem,1.5vw,.85rem);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:1.25rem;animation:fadeUp .8s .6s both;}
+.hero-div{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);margin:1.5rem auto;animation:fadeUp .8s .7s both;}
+.hero-meta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.25rem;animation:fadeUp .8s .8s both;}
+.hero-meta-item{font-family:var(--mono);font-size:.65rem;letter-spacing:.07em;color:var(--muted);padding:.2rem 1.1rem;border-right:1px solid var(--border);}
+.hero-meta-item:last-child{border-right:none;}
+.hero-meta-item strong{color:var(--white);}
+.hero-btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;animation:fadeUp .8s 1s both;}
+.btn-p{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--cyan);color:var(--bg);font-family:var(--mono);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;padding:.9rem 2rem;border:1px solid var(--cyan);transition:all .25s;font-weight:700;min-height:44px;}
+.btn-p:hover{background:transparent;color:var(--cyan);box-shadow:0 0 30px rgba(0,210,255,.15);}
+.btn-g{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:transparent;color:var(--muted);font-family:var(--mono);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;padding:.9rem 2rem;border:1px solid var(--border);transition:all .25s;min-height:44px;}
+.btn-g:hover{border-color:var(--cyan-dim);color:var(--cyan);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:var(--muted2);text-transform:uppercase;animation:fadeUp 1s 1.2s both;}
+.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--cyan-dim),transparent);animation:sdrop 2s 1.5s ease-in-out infinite;}
+@keyframes sdrop{0%{transform:scaleY(0);transform-origin:top;opacity:1;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;opacity:0;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* DATA TICKER */
+.ticker-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);overflow:hidden;padding:.7rem 0;}
+.ticker-track{display:flex;gap:4rem;animation:tick 35s linear infinite;white-space:nowrap;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ti{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--muted2);white-space:nowrap;}
+.ti .v{color:var(--cyan);}
+
+/* SECTIONS */
+.sec{padding:7rem 3rem;max-width:1200px;margin:0 auto;}
+.sec-full{padding:7rem 3rem;}
+.sec-full .inner{max-width:1200px;margin:0 auto;}
+.eyebrow{display:flex;align-items:center;gap:.75rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.25rem;}
+.eyebrow::before{content:'//';color:var(--muted2);font-size:.65rem;}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.01em;color:var(--white);margin-bottom:1.5rem;}
+h2 em{color:var(--cyan);font-style:normal;}
+.hr{border:none;height:1px;background:linear-gradient(90deg,var(--bg),var(--border) 20%,var(--border) 80%,var(--bg));}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:6rem;align-items:center;}
+.about-text p{font-size:1rem;line-height:1.85;color:var(--muted);margin-bottom:1.25rem;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.stat-box{background:var(--surface);padding:2rem;position:relative;overflow:hidden;transition:background .25s;}
+.stat-box:hover{background:var(--surface2);}
+.stat-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.stat-box:hover::before{transform:scaleX(1);}
+.stat-num{font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;color:var(--white);}
+.stat-num span{color:var(--cyan);}
+.stat-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-top:.5rem;}
+.stat-sub{font-family:var(--mono);font-size:.58rem;color:var(--cyan-dim);margin-top:.2rem;}
+
+/* VIDEO */
+.hl-bg{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.video-wrap{position:relative;aspect-ratio:16/9;background:var(--bg);border:1px solid var(--border);margin-top:3rem;overflow:hidden;}
+.video-wrap::before{content:'';position:absolute;inset:-1px;background:linear-gradient(135deg,var(--cyan) 0%,transparent 25%,transparent 75%,var(--cyan) 100%);z-index:-1;opacity:.3;}
+.video-wrap iframe{width:100%;height:100%;border:none;display:block;}
+.metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:1.5rem;}
+.metric-cell{background:var(--surface);padding:1.75rem;text-align:center;transition:background .25s;}
+.metric-cell:hover{background:var(--surface2);}
+.metric-val{font-family:var(--display);font-weight:800;font-size:2.5rem;color:var(--white);}
+.metric-val span{color:var(--cyan);}
+.metric-key{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-top:.3rem;}
+
+/* THEMES */
+.themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3rem;}
+.theme-card{background:var(--surface);padding:1.75rem;position:relative;overflow:hidden;transition:background .25s;}
+.theme-card:hover{background:var(--surface2);}
+.theme-glow{position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:rgba(0,210,255,.08);opacity:0;transition:opacity .4s;pointer-events:none;filter:blur(30px);}
+.theme-card:hover .theme-glow{opacity:1;}
+.theme-idx{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:var(--cyan-dim);margin-bottom:.9rem;}
+.theme-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:.9rem;background:var(--cyan-glow);transition:border-color .25s;}
+.theme-card:hover .theme-icon{border-color:var(--cyan-dim);}
+.theme-name{font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--white);margin-bottom:.5rem;line-height:1.3;}
+.theme-desc{font-size:.78rem;line-height:1.6;color:var(--muted2);}
+
+/* SPEAKERS */
+.speakers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3rem;}
+.spk-card{background:var(--surface);overflow:hidden;transition:background .25s;position:relative;}
+.spk-card:hover{background:var(--surface2);}
+.spk-img{width:100%;aspect-ratio:1;overflow:hidden;position:relative;}
+.spk-img img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(25%);transition:filter .3s,transform .4s;}
+.spk-card:hover .spk-img img{filter:grayscale(0%);transform:scale(1.05);}
+.spk-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,210,255,.1),transparent);opacity:0;transition:opacity .3s;}
+.spk-card:hover .spk-overlay{opacity:1;}
+.spk-info{padding:.9rem;border-top:1px solid var(--border2);}
+.spk-name{font-family:var(--display);font-weight:700;font-size:.85rem;color:var(--white);margin-bottom:.2rem;}
+.spk-role{font-family:var(--mono);font-size:.58rem;color:var(--cyan-dim);letter-spacing:.05em;line-height:1.5;}
+.spk-note{text-align:center;margin-top:2.5rem;font-family:var(--mono);font-size:.7rem;color:var(--muted2);letter-spacing:.1em;}
+.spk-note strong{color:var(--cyan);}
+
+/* LOCATION */
+.loc-bg{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem;}
+.addr-block{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;line-height:2;color:var(--cyan);background:rgba(0,210,255,.04);border:1px solid var(--border);border-left:2px solid var(--cyan);padding:1.2rem 1.5rem;margin-bottom:1.75rem;}
+.loc-text p{font-size:.92rem;line-height:1.8;color:var(--muted);margin-bottom:1.2rem;}
+.travel-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:1.75rem;}
+.travel-card{background:var(--bg);padding:1.2rem;transition:background .25s;}
+.travel-card:hover{background:var(--surface2);}
+.travel-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:.5rem;}
+.travel-card p{font-size:.78rem;line-height:1.6;color:var(--muted2);}
+.map-frame{width:100%;aspect-ratio:4/3;border:1px solid var(--border);overflow:hidden;position:relative;}
+.map-frame::before{content:'LOCATION';position:absolute;top:.7rem;right:.7rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;color:var(--cyan);background:rgba(6,9,16,.9);padding:.2rem .6rem;z-index:1;pointer-events:none;}
+.map-frame iframe{width:100%;height:100%;border:none;display:block;filter:grayscale(1) invert(.92) contrast(.88) brightness(.75);}
+
+/* TICKETS */
+.tix-inner{max-width:660px;margin:0 auto;text-align:center;}
+.tix-inner p{font-size:1rem;line-height:1.8;color:var(--muted);margin-bottom:1.25rem;}
+.tix-detail{font-family:var(--mono);font-size:.7rem;color:var(--cyan-dim);letter-spacing:.12em;margin-bottom:2.5rem;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin:2.5rem 0;text-align:left;}
+.why-item{background:var(--surface);padding:1.2rem;display:flex;gap:.7rem;align-items:flex-start;transition:background .25s;}
+.why-item:hover{background:var(--surface2);}
+.why-arrow{color:var(--cyan);font-family:var(--mono);font-size:.8rem;flex-shrink:0;margin-top:1px;}
+.why-item p{font-size:.82rem;line-height:1.55;color:var(--muted);}
+
+/* SPONSORS */
+.spon-bg{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin:2.5rem 0;}
+.val-item{background:var(--bg);padding:2rem;display:flex;gap:1.2rem;align-items:flex-start;transition:background .25s;}
+.val-item:hover{background:var(--surface2);}
+.val-icon{width:38px;height:38px;flex-shrink:0;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;background:var(--cyan-glow);transition:border-color .25s;}
+.val-item:hover .val-icon{border-color:var(--cyan-dim);}
+.val-content strong{font-family:var(--display);font-weight:700;font-size:.92rem;color:var(--white);display:block;margin-bottom:.3rem;}
+.val-content p{font-size:.78rem;line-height:1.6;color:var(--muted2);}
+.tiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin:2rem 0;}
+.tier{background:var(--bg);padding:2rem;position:relative;transition:background .25s;}
+.tier:hover{background:var(--surface2);}
+.tier.featured{border-top:2px solid var(--gold);}
+.tier-badge{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--bg);background:var(--gold);padding:.2rem .7rem;display:inline-block;margin-bottom:.9rem;}
+.tier-name{font-family:var(--display);font-weight:800;font-size:1.8rem;color:var(--white);margin-bottom:1.4rem;}
+.tier.featured .tier-name{color:var(--gold);}
+.tier-list{list-style:none;}
+.tier-list li{font-size:.78rem;color:var(--muted2);padding:.5rem 0;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:.55rem;}
+.tier-list li::before{content:'—';color:var(--border);font-family:var(--mono);}
+.tier-list li.yes{color:rgba(237,242,247,.75);}
+.tier-list li.yes::before{content:'✓';color:var(--cyan);}
+.spon-cta{background:var(--bg);border:1px solid var(--border);padding:3rem;text-align:center;margin-top:3rem;position:relative;overflow:hidden;}
+.spon-cta::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);}
+.spon-cta h3{font-family:var(--display);font-weight:800;font-size:2.2rem;margin-bottom:.75rem;}
+.spon-cta p{font-size:.9rem;color:var(--muted);margin-bottom:2rem;}
+.logos-section{margin-top:3.5rem;}
+.logos-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem;}
+.logos-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.logos-row{display:flex;flex-wrap:wrap;gap:1px;background:var(--border);border:1px solid var(--border);}
+.logo-tile{background:var(--surface);width:130px;height:50px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.6rem;color:var(--muted2);letter-spacing:.1em;transition:background .2s,color .2s;}
+.logo-tile:hover{background:var(--surface2);color:var(--cyan);}
+
+/* TEAM */
+.org-pills{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:3rem;}
+.org-pill{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--border);padding:.4rem 1rem;background:var(--cyan-glow);}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.team-card{background:var(--surface);overflow:hidden;transition:background .25s;}
+.team-card:hover{background:var(--surface2);}
+.team-photo{width:100%;aspect-ratio:1;overflow:hidden;}
+.team-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(20%);transition:filter .3s,transform .4s;}
+.team-card:hover .team-photo img{filter:grayscale(0);transform:scale(1.04);}
+.team-info{padding:1.1rem;border-top:1px solid var(--border2);}
+.team-name{font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--white);margin-bottom:.2rem;}
+.team-role{font-family:var(--mono);font-size:.58rem;color:var(--cyan-dim);letter-spacing:.08em;margin-bottom:.7rem;}
+.team-li{font-family:var(--mono);font-size:.58rem;color:var(--muted2);text-decoration:none;display:inline-flex;align-items:center;gap:.25rem;transition:color .2s;}
+.team-li:hover{color:var(--cyan);}
+
+/* GALLERY */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:2px;margin-top:3rem;}
+.g-item{overflow:hidden;position:relative;background:var(--surface);}
+.g-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+.g-item:nth-child(5){grid-column:span 2;}
+.g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s,filter .3s;filter:grayscale(15%) brightness(.85);}
+.g-item:hover img{transform:scale(1.06);filter:grayscale(0) brightness(1);}
+.g-item::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,210,255,.05),transparent 50%);pointer-events:none;}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:5rem 3rem 2.5rem;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem;}
+.footer-brand-name{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:.02em;color:var(--white);margin-bottom:.75rem;}
+.footer-brand-name span{color:var(--cyan);}
+.footer-brand p{font-size:.85rem;line-height:1.75;color:var(--muted2);margin-bottom:1.5rem;}
+.footer-col-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);}
+.footer-col a{display:block;font-size:.85rem;color:var(--muted2);text-decoration:none;margin-bottom:.5rem;transition:color .2s;}
+.footer-col a:hover{color:var(--cyan);}
+.footer-bottom{border-top:1px solid var(--border2);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-family:var(--mono);font-size:.6rem;color:var(--muted2);letter-spacing:.08em;}
+.footer-badge{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.6rem;color:var(--muted2);}
+.badge-mark{width:22px;height:22px;position:relative;display:flex;align-items:center;justify-content:center;}
+.badge-mark::before{content:'';position:absolute;inset:0;border:1.5px solid rgba(179,27,27,.5);transform:rotate(45deg);}
+.badge-mark span{font-family:var(--mono);font-size:.58rem;color:var(--red);position:relative;z-index:1;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ── RESPONSIVE ────────────────────────────── */
+
+/* Tablet landscape (≤1100px) */
+@media(max-width:1100px){
+  .footer-top{grid-template-columns:1fr 1fr;gap:2.5rem;}
+  .about-grid{gap:4rem;}
+}
+
+/* Tablet portrait (≤960px) */
+@media(max-width:960px){
+  nav{padding:.9rem 1.5rem;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+
+  .sec{padding:5rem 2rem;}
+  .sec-full{padding:5rem 2rem;}
+
+  .about-grid{grid-template-columns:1fr;gap:3rem;}
+  .about-stats{grid-template-columns:1fr 1fr;}
+
+  .loc-grid{grid-template-columns:1fr;}
+  .map-frame{aspect-ratio:16/9;}
+
+  .themes-grid{grid-template-columns:1fr 1fr;}
+
+  .tiers-grid{grid-template-columns:1fr;}
+  .val-grid{grid-template-columns:1fr;}
+
+  .metrics-row{grid-template-columns:1fr 1fr;}
+
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px;}
+  .g-item:nth-child(1){grid-column:1;grid-row:1;}
+  .g-item:nth-child(5){grid-column:1;}
+
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem;}
+
+  /* Hero adjustments */
+  .hero-tag{font-size:.55rem;letter-spacing:.15em;padding:.3rem .8rem;}
+  .hero-h1{font-size:clamp(2.2rem,6.5vw,4.5rem);}
+  .hero-meta-item{padding:.2rem .8rem;}
+}
+
+/* Mobile large (≤680px) */
+@media(max-width:680px){
+  .sec{padding:4rem 1.25rem;}
+  .sec-full{padding:4rem 1.25rem;}
+  footer{padding:3.5rem 1.25rem 2rem;}
+
+  h2{font-size:clamp(1.75rem,6vw,2.5rem) !important;line-height:1.1;}
+  .spon-cta h3{font-size:1.6rem;}
+
+  /* Hero — single column, comfortable reading */
+  .hero-content{padding:5.5rem 1.25rem 2rem;}
+  .hero-tag{font-size:.52rem;letter-spacing:.12em;max-width:calc(100vw - 2.5rem);white-space:normal;text-align:center;justify-content:center;line-height:1.5;}
+  .hero-h1{font-size:clamp(2.2rem,11vw,3.8rem);line-height:1.05;letter-spacing:-.01em;}
+  .hero-sub{font-size:.65rem;letter-spacing:.12em;padding:0 .5rem;}
+  .hero-meta{flex-direction:column;gap:.4rem;margin-top:1rem;}
+  .hero-meta-item{border:none;padding:.15rem 0;font-size:.62rem;}
+  .hero-btns{flex-direction:column;align-items:center;gap:.75rem;margin-top:1.75rem;}
+  .btn-p,.btn-g{width:100%;max-width:280px;justify-content:center;}
+  .hero-scroll{display:none;}
+
+  /* Sections */
+  .about-stats{grid-template-columns:1fr 1fr;}
+  .stat-num{font-size:2.4rem;}
+
+  .themes-grid{grid-template-columns:1fr;}
+  .travel-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+
+  .speakers-grid{grid-template-columns:repeat(2,1fr);}
+
+  .tix-inner{padding:0;}
+  .tix-detail{font-size:.6rem;letter-spacing:.08em;}
+
+  .val-grid{grid-template-columns:1fr;}
+  .tiers-grid{grid-template-columns:1fr;}
+  .logos-row{justify-content:center;}
+  .logo-tile{width:calc(50% - 1px);height:48px;}
+
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;}
+
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;gap:.75rem;}
+
+  .metrics-row{grid-template-columns:1fr 1fr;}
+  .metric-val{font-size:2rem;}
+
+  .org-pills{gap:.5rem;}
+  .org-pill{font-size:.58rem;}
+
+  .ticker-bar{display:none;}/* reduce noise on mobile */
+}
+
+/* Mobile small (≤380px) */
+@media(max-width:380px){
+  .hero-h1{font-size:clamp(1.9rem,10vw,2.8rem);}
+  .hero-tag{font-size:.48rem;}
+  .speakers-grid{grid-template-columns:1fr 1fr;}
+  .about-stats{grid-template-columns:1fr;}
+  .gal-grid{grid-template-columns:1fr;grid-auto-rows:200px;}
+  .g-item:nth-child(1){grid-column:1;grid-row:1;}
+  .g-item:nth-child(5){grid-column:1;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-mark"><span>CB</span></div>
+    <div class="nav-logo-text">
+      <div class="nav-logo-title">CBC 2026</div>
+      <div class="nav-logo-sub">Cornell Blockchain Conference</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#speakers">Speakers</a></li>
+    <li><a href="#themes">Tracks</a></li>
+    <li><a href="#sponsors">Sponsors</a></li>
+    <li><a href="#location">Venue</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="https://luma.com/aiblockchainnyc" target="_blank" class="nav-cta-btn">Get Tickets</a></li>
+  </ul>
+  <div class="hamburger" onclick="openMob()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMob()">✕</button>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#speakers" onclick="closeMob()">Speakers</a>
+  <a href="#themes" onclick="closeMob()">Tracks</a>
+  <a href="#sponsors" onclick="closeMob()">Sponsors</a>
+  <a href="#location" onclick="closeMob()">Venue</a>
+  <a href="#team" onclick="closeMob()">Team</a>
+  <a href="#gallery" onclick="closeMob()">Gallery</a>
+  <a href="https://luma.com/aiblockchainnyc" target="_blank" onclick="closeMob()">Get Tickets →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Cornell AI &amp; Blockchain Conference 2026</div>
+    <h1 class="hero-h1">
+      <span class="">The</span><br/>
+      <span class="accent">Programmable</span><br/>
+      Economy
+    </h1>
+    <div class="hero-sub">AI &amp; Blockchain · Redefining Markets</div>
+    <div class="hero-div"></div>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>April 24th, 2026</strong></div>
+      <div class="hero-meta-item">Cornell Tech · Roosevelt Island · <strong>NYC</strong></div>
+      <div class="hero-meta-item"><strong>60+</strong> Speakers &nbsp;·&nbsp; <strong>800+</strong> Attendees</div>
+    </div>
+    <div class="hero-btns">
+      <a href="https://luma.com/aiblockchainnyc" target="_blank" class="btn-p">⬡ Get Your Tickets</a>
+      <a href="#highlights" class="btn-g">▷ View 2025 Recap</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-track">
+    <div class="ti"><span>DATE</span><span>·</span><span class="v">APRIL 24, 2026</span></div>
+    <div class="ti"><span>LOCATION</span><span>·</span><span class="v">CORNELL TECH, NYC</span></div>
+    <div class="ti"><span>SPEAKERS</span><span>·</span><span class="v">60+</span></div>
+    <div class="ti"><span>ATTENDEES</span><span>·</span><span class="v">800+</span></div>
+    <div class="ti"><span>TRACKS</span><span>·</span><span class="v">9</span></div>
+    <div class="ti"><span>THEME</span><span>·</span><span class="v">THE PROGRAMMABLE ECONOMY</span></div>
+    <div class="ti"><span>VENUE</span><span>·</span><span class="v">VERIZON CENTER</span></div>
+    <div class="ti"><span>HOST</span><span>·</span><span class="v">CORNELL BLOCKCHAIN</span></div>
+    <div class="ti"><span>DATE</span><span>·</span><span class="v">APRIL 24, 2026</span></div>
+    <div class="ti"><span>LOCATION</span><span>·</span><span class="v">CORNELL TECH, NYC</span></div>
+    <div class="ti"><span>SPEAKERS</span><span>·</span><span class="v">60+</span></div>
+    <div class="ti"><span>ATTENDEES</span><span>·</span><span class="v">800+</span></div>
+    <div class="ti"><span>TRACKS</span><span>·</span><span class="v">9</span></div>
+    <div class="ti"><span>THEME</span><span>·</span><span class="v">THE PROGRAMMABLE ECONOMY</span></div>
+    <div class="ti"><span>VENUE</span><span>·</span><span class="v">VERIZON CENTER</span></div>
+    <div class="ti"><span>HOST</span><span>·</span><span class="v">CORNELL BLOCKCHAIN</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="eyebrow">About the Conference</div>
+      <h2>Where AI Meets<br/><em>On-Chain Markets</em></h2>
+      <p>AI is transforming how work and decisions happen; blockchain is transforming how value moves and gets verified. Together, they are creating new infrastructure for a new economy — and NYC is where these technologies meet real use cases, real deployment environments, and real market opportunities.</p>
+      <p>On April 24th, join leaders, builders, operators and researchers from AI, blockchain, Wall Street and academia. Hosted at Cornell Tech, the conference brings together the brightest minds from the world's largest financial institutions, fast-scaling AI companies, and pioneering Web3 ecosystems.</p>
+      <a href="https://luma.com/aiblockchainnyc" target="_blank" class="btn-p" style="margin-top:1.75rem;display:inline-flex;">Register Now →</a>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-box"><div class="stat-num">800<span>+</span></div><div class="stat-label">Attendees</div><div class="stat-sub">Builders · Investors · Researchers</div></div>
+      <div class="stat-box"><div class="stat-num">60<span>+</span></div><div class="stat-label">Speakers</div><div class="stat-sub">Industry Leaders</div></div>
+      <div class="stat-box"><div class="stat-num">1<span style="font-size:1.4rem"> Day</span></div><div class="stat-label">April 24, 2026</div><div class="stat-sub">Friday</div></div>
+      <div class="stat-box"><div class="stat-num">9<span>+</span></div><div class="stat-label">Industry Tracks</div><div class="stat-sub">AI · Blockchain · Finance</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr"/>
+
+<!-- HIGHLIGHTS -->
+<div class="hl-bg sec-full" id="highlights">
+  <div class="inner">
+    <div class="eyebrow reveal">2025 Highlights</div>
+    <h2 class="reveal">Last Year's <em>Recap</em></h2>
+    <div class="video-wrap reveal">
+      <iframe src="https://www.youtube.com/embed/LXb3EKWsInQ?rel=0&modestbranding=1" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <div class="metrics-row reveal">
+      <div class="metric-cell"><div class="metric-val">700<span>+</span></div><div class="metric-key">Attendees</div></div>
+      <div class="metric-cell"><div class="metric-val">50<span>+</span></div><div class="metric-key">Speakers</div></div>
+      <div class="metric-cell"><div class="metric-val">30<span>+</span></div><div class="metric-key">Sponsors</div></div>
+      <div class="metric-cell"><div class="metric-val">8</div><div class="metric-key">Industry Tracks</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- THEMES -->
+<section class="sec" id="themes">
+  <div class="eyebrow reveal">Industry Tracks</div>
+  <h2 class="reveal">Technology Tracks Shaping the<br/><em>Programmable Economy</em></h2>
+  <div class="themes-grid reveal">
+    <div class="theme-card"><div class="theme-glow"></div><div class="theme-idx">TRACK / 01</div><div class="theme-icon">⬡</div><div class="theme-name">Tokenization & Real-World Assets</div><div class="theme-desc">How on-chain markets are transforming capital flows, liquidity, and asset distribution.</div></div>
+    <div class="theme-card"><div class="theme-glow"></div><div class="theme-idx">TRACK / 02</div><div class="theme-icon">◈</div><div class="theme-name">Stablecoins & the Future of Money</div><div class="theme-desc">Programmable currencies reshaping settlement, treasury, global payments, and market structure.</div></div>
+    <div class="theme-card"><div class="theme-glow"></div><div class="theme-idx">TRACK / 03</div><div class="theme-icon">⟁</div><div class="theme-name">AI Agents & Autonomous Execution</div><div class="theme-desc">Intelligent agents performing on-chain transactions, decision-making, and real-time optimization.</div></div>
+    <div class="theme-card"><div class="theme-glow"></div><div class="theme-idx">TRACK / 04</div><div class="theme-icon">⊕</div><div class="theme-name">Agentic Commerce & Machine Markets</div><div class="theme-desc">How autonomous systems will buy, sell, contract, negotiate, and coordinate economic activity.</div></div>
+    <div class="theme-card"><div class="theme-glow"></div><div class="theme-idx">TRACK / 05</div><div class="theme-icon">⊞</div><div class="theme-name">Policy, Regulation & Market Structure</div><div class="theme-desc">Navigating the evolving frameworks shaping AI governance, digital assets, and financial infrastructure.</div></div>
+    <div class="theme-card"><div class="theme-glow"></div><div class="theme-idx">TRACK / 06</div><div class="theme-icon">⬢</div><div class="theme-name">Blockchain Interoperability & Infrastructure</div><div class="theme-desc">Bridging ecosystems across chains, data networks, and compute environments.</div></div>
+    <div class="theme-card"><div class="theme-glow"></div><div class="theme-idx">TRACK / 07</div><div class="theme-icon">◉</div><div class="theme-name">AI Infrastructure & Compute Supply Chains</div><div class="theme-desc">The hardware, networks, and distributed systems powering the next wave of AI and encrypted computing.</div></div>
+    <div class="theme-card"><div class="theme-glow"></div><div class="theme-idx">TRACK / 08</div><div class="theme-icon">⟐</div><div class="theme-name">LLM Deployment & Enterprise AI</div><div class="theme-desc">Building, scaling, and governing large language models across finance, tech, and public systems.</div></div>
+    <div class="theme-card"><div class="theme-glow"></div><div class="theme-idx">TRACK / 09</div><div class="theme-icon">✦</div><div class="theme-name">Emerging Solutions & Frontier Innovations</div><div class="theme-desc">Breakthroughs at the intersection of AI, blockchain, cryptography, and decentralized systems.</div></div>
+  </div>
+</section>
+
+<hr class="hr"/>
+
+<!-- SPEAKERS -->
+<section class="sec" id="speakers">
+  <div class="eyebrow reveal">Speakers</div>
+  <h2 class="reveal">Meet the Leaders<br/><em>Redefining Markets</em></h2>
+  <div class="speakers-grid reveal">
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">CEO · AI Venture Co.</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">Head of DeFi · Goldman Sachs</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/men/65.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">Founder · Web3 Protocol</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/women/21.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">Professor · Cornell Tech</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/men/41.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">CTO · Blockchain Labs</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/women/57.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">Policy Lead · SEC</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/men/12.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">Partner · a16z Crypto</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/women/33.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">MD · JPMorgan Digital</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/men/78.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">Researcher · MIT CSAIL</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">VP Engineering · OpenAI</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/men/55.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">Co-Founder · DeFi Protocol</div></div></div>
+    <div class="spk-card"><div class="spk-img"><img src="https://randomuser.me/api/portraits/women/14.jpg" alt=""/><div class="spk-overlay"></div></div><div class="spk-info"><div class="spk-name">Speaker Name</div><div class="spk-role">Director · Federal Reserve</div></div></div>
+  </div>
+  <div class="spk-note reveal">Full lineup announcement coming soon — <strong>60+ speakers confirmed</strong></div>
+</section>
+
+<hr class="hr"/>
+
+<!-- LOCATION -->
+<div class="loc-bg sec-full" id="location">
+  <div class="inner">
+    <div class="eyebrow reveal">Venue</div>
+    <h2 class="reveal">Cornell Tech,<br/><em>New York City</em></h2>
+    <div class="loc-grid">
+      <div class="loc-text reveal">
+        <div class="addr-block">VERIZON CENTER, CORNELL TECH<br/>2 W LOOP RD, NEW YORK, NY 10044<br/>ROOSEVELT ISLAND, NYC</div>
+        <p>Cornell Tech is located on Roosevelt Island next to midtown Manhattan. Cornell Tech hosts some of the world's foremost experts, researchers and initiatives in blockchain technologies, making it the ideal location for our conference.</p>
+        <p>The conference will be hosted in the large and state-of-the-art Verizon Center, located in the heart of the Cornell Tech campus.</p>
+        <div class="travel-grid">
+          <div class="travel-card"><div class="travel-label">🚇 Transit</div><p>F-train to Roosevelt Island, Tramway from 59th & 2nd Ave, Astoria ferry, or Q102 bus from Queens.</p></div>
+          <div class="travel-card"><div class="travel-label">🚗 Car / Rideshare</div><p>Parking at Cornell Tech or Motorgate Garage (688 Main St). Rideshare drops off directly at Verizon Center.</p></div>
+        </div>
+        <a href="https://tech.cornell.edu/visit/" target="_blank" class="btn-g" style="display:inline-flex;margin-top:1.75rem;">Cornell Tech Directions ↗</a>
+      </div>
+      <div class="map-frame reveal">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1!2d-73.9538!3d40.7590!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c258fd5678f7c9%3A0x1!2sCornell+Tech!5e0!3m2!1sen!2sus!4v1700000000000" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- TICKETS -->
+<section class="sec" id="tickets">
+  <div class="tix-inner">
+    <div class="eyebrow reveal" style="justify-content:center;">Tickets</div>
+    <h2 class="reveal" style="text-align:center;">Secure Your Spot<br/><em>April 24th, 2026</em></h2>
+    <div class="tix-detail reveal">Cornell Tech · New York City · 60+ Speakers · 800+ Attendees</div>
+    <p class="reveal">AI is reshaping the future of work and decision-making. Blockchain is redefining how value moves and gets verified. Together they're building the programmable economy.</p>
+    <div class="why-grid reveal">
+      <div class="why-item"><span class="why-arrow">→</span><p>Dive deep into AI + Blockchain innovation across 9 industry tracks</p></div>
+      <div class="why-item"><span class="why-arrow">→</span><p>Hear from leaders across industry, finance, government, and academia</p></div>
+      <div class="why-item"><span class="why-arrow">→</span><p>Network with 800+ builders, investors, and decision-makers</p></div>
+      <div class="why-item"><span class="why-arrow">→</span><p>Experience cutting-edge demos and real-world use cases</p></div>
+    </div>
+    <a href="https://luma.com/aiblockchainnyc" target="_blank" class="btn-p reveal" style="display:inline-flex;margin:0 auto;padding:1.1rem 3rem;">⬡ Get Tickets on Luma</a>
+  </div>
+</section>
+
+<hr class="hr"/>
+
+<!-- SPONSORS -->
+<div class="spon-bg sec-full" id="sponsors">
+  <div class="inner">
+    <div class="eyebrow reveal">Sponsorship</div>
+    <h2 class="reveal">Partner With Leading<br/><em>Innovators in AI & Blockchain</em></h2>
+    <div class="val-grid reveal">
+      <div class="val-item"><div class="val-icon">👥</div><div class="val-content"><strong>Reach 800+ Decision-Makers</strong><p>Engage with builders, investors, and financial institutions at the forefront of Web3 and AI.</p></div></div>
+      <div class="val-item"><div class="val-icon">🔬</div><div class="val-content"><strong>Access the Cornell Ecosystem</strong><p>Showcase products to Cornell researchers and connect with enterprise buyers from top institutions.</p></div></div>
+      <div class="val-item"><div class="val-icon">🎓</div><div class="val-content"><strong>Recruit Top Talent</strong><p>Direct recruiting access to Cornell's world-class engineering, CS, and finance talent pool.</p></div></div>
+    </div>
+    <div class="tiers-grid reveal">
+      <div class="tier">
+        <div class="tier-name">Partner</div>
+        <ul class="tier-list">
+          <li class="yes">Logo visibility on materials</li><li class="yes">Booth presence</li>
+          <li>On-stage branding</li><li>Speaking opportunity</li>
+          <li>Invite-only sessions</li><li>Recruiting access</li>
+        </ul>
+      </div>
+      <div class="tier featured">
+        <div class="tier-badge">Most Popular</div>
+        <div class="tier-name">Gold</div>
+        <ul class="tier-list">
+          <li class="yes">Logo visibility on materials</li><li class="yes">Booth presence</li>
+          <li class="yes">On-stage branding</li><li class="yes">Speaking opportunity</li>
+          <li>Invite-only sessions</li><li class="yes">Recruiting access</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-name" style="color:#e0e0e0;">Platinum</div>
+        <ul class="tier-list">
+          <li class="yes">Logo visibility on materials</li><li class="yes">Booth presence</li>
+          <li class="yes">On-stage branding</li><li class="yes">Speaking opportunity</li>
+          <li class="yes">Invite-only sessions</li><li class="yes">Recruiting access</li>
+        </ul>
+      </div>
+    </div>
+    <div class="spon-cta reveal">
+      <h3>Interested in <em style="color:var(--cyan);font-style:normal;">Sponsoring?</em></h3>
+      <p>Reach out to discuss partnership opportunities and custom sponsorship packages.</p>
+      <a href="mailto:sponsor@cornell.edu" class="btn-p">Contact Sponsorship Team</a>
+    </div>
+    <div class="logos-section reveal">
+      <div class="logos-label">2026 Sponsors</div>
+      <div class="logos-row">
+        <div class="logo-tile">SPONSOR</div><div class="logo-tile">SPONSOR</div>
+        <div class="logo-tile">SPONSOR</div><div class="logo-tile">SPONSOR</div>
+        <div class="logo-tile">SPONSOR</div><div class="logo-tile">SPONSOR</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- COMPANIES -->
+<div class="sec-full" id="companies" style="background:var(--bg);border-top:1px solid var(--border);">
+  <div class="inner">
+    <div class="eyebrow reveal">Ecosystem</div>
+    <h2 class="reveal">The Ecosystem<br/><em>Behind the Innovation</em></h2>
+    <div class="logos-section reveal">
+      <div class="logos-label">2026 Participating Companies</div>
+      <div class="logos-row">
+        <div class="logo-tile">COMPANY</div><div class="logo-tile">COMPANY</div>
+        <div class="logo-tile">COMPANY</div><div class="logo-tile">COMPANY</div>
+        <div class="logo-tile">COMPANY</div><div class="logo-tile">COMPANY</div>
+        <div class="logo-tile">COMPANY</div><div class="logo-tile">COMPANY</div>
+      </div>
+    </div>
+    <div class="logos-section reveal" style="margin-top:3rem;">
+      <div class="logos-label">2025 Past Participants</div>
+      <div class="logos-row" style="opacity:.55;">
+        <div class="logo-tile">COMPANY</div><div class="logo-tile">COMPANY</div>
+        <div class="logo-tile">COMPANY</div><div class="logo-tile">COMPANY</div>
+        <div class="logo-tile">COMPANY</div><div class="logo-tile">COMPANY</div>
+        <div class="logo-tile">COMPANY</div><div class="logo-tile">COMPANY</div>
+        <div class="logo-tile">COMPANY</div><div class="logo-tile">COMPANY</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- TEAM -->
+<section class="sec" id="team">
+  <div class="eyebrow reveal">Organizing Committee</div>
+  <h2 class="reveal">Organizing &amp;<br/><em>Host Committee</em></h2>
+  <div class="org-pills reveal">
+    <div class="org-pill">Cornell Blockchain</div>
+    <div class="org-pill">Blockchain @ Cornell Tech</div>
+    <div class="org-pill">Blockchain Builders Fund</div>
+  </div>
+  <div class="team-grid reveal">
+    <div class="team-card"><div class="team-photo"><img src="https://randomuser.me/api/portraits/men/29.jpg" alt=""/></div><div class="team-info"><div class="team-name">Team Member</div><div class="team-role">Co-Chair</div><a href="#" class="team-li">↗ LinkedIn</a></div></div>
+    <div class="team-card"><div class="team-photo"><img src="https://randomuser.me/api/portraits/women/36.jpg" alt=""/></div><div class="team-info"><div class="team-name">Team Member</div><div class="team-role">Program Lead</div><a href="#" class="team-li">↗ LinkedIn</a></div></div>
+    <div class="team-card"><div class="team-photo"><img src="https://randomuser.me/api/portraits/men/47.jpg" alt=""/></div><div class="team-info"><div class="team-name">Team Member</div><div class="team-role">Speaker Ops</div><a href="#" class="team-li">↗ LinkedIn</a></div></div>
+    <div class="team-card"><div class="team-photo"><img src="https://randomuser.me/api/portraits/women/52.jpg" alt=""/></div><div class="team-info"><div class="team-name">Team Member</div><div class="team-role">Sponsor Lead</div><a href="#" class="team-li">↗ LinkedIn</a></div></div>
+    <div class="team-card"><div class="team-photo"><img src="https://randomuser.me/api/portraits/men/61.jpg" alt=""/></div><div class="team-info"><div class="team-name">Team Member</div><div class="team-role">Operations</div><a href="#" class="team-li">↗ LinkedIn</a></div></div>
+    <div class="team-card"><div class="team-photo"><img src="https://randomuser.me/api/portraits/women/25.jpg" alt=""/></div><div class="team-info"><div class="team-name">Team Member</div><div class="team-role">Marketing Lead</div><a href="#" class="team-li">↗ LinkedIn</a></div></div>
+  </div>
+</section>
+
+<hr class="hr"/>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery">
+  <div class="eyebrow reveal">Photo Gallery</div>
+  <h2 class="reveal">Explore Moments<br/><em>From Past Years</em></h2>
+  <div class="gal-grid reveal">
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=80" alt="Conference keynote" loading="lazy"/></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=600&q=80" alt="Panel" loading="lazy"/></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&q=80" alt="Networking" loading="lazy"/></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600&q=80" alt="Audience" loading="lazy"/></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=900&q=80" alt="Speaker" loading="lazy"/></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80" alt="Stage" loading="lazy"/></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80" alt="Workshop" loading="lazy"/></div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+    <a href="#" class="btn-g">View Full 2025 Gallery ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Cornell AI &amp; <span>Blockchain</span> Conference</div>
+        <p>Bringing together the brightest minds from financial institutions, AI companies, and Web3 ecosystems at Cornell Tech, New York City — April 24th, 2026.</p>
+        <a href="https://luma.com/aiblockchainnyc" target="_blank" class="btn-p">Get Tickets →</a>
+      </div>
+      <div class="footer-col"><div class="footer-col-label">Navigate</div><a href="#about">About</a><a href="#speakers">Speakers</a><a href="#themes">Tracks</a><a href="#gallery">Gallery</a></div>
+      <div class="footer-col"><div class="footer-col-label">Event</div><a href="#sponsors">Sponsors</a><a href="#team">Team</a><a href="#location">Venue</a><a href="#tickets">Tickets</a></div>
+      <div class="footer-col"><div class="footer-col-label">Info</div><a href="#">April 24th, 2026</a><a href="#">Cornell Tech, NYC</a><a href="#">Roosevelt Island</a><a href="mailto:sponsor@cornell.edu">Contact Us</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Cornell AI & Blockchain Conference. All rights reserved.</p>
+      <div class="footer-badge"><div class="badge-mark"><span>C</span></div><span>Hosted at Cornell Tech</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* CUSTOM CURSOR — only on non-touch */
+const isTouch = window.matchMedia('(hover: none)').matches;
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+if(!isTouch){
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function animCursor(){
+    cur.style.left=mx+'px';cur.style.top=my+'px';
+    rx+=(mx-rx)*0.13;ry+=(my-ry)*0.13;
+    ring.style.left=rx+'px';ring.style.top=ry+'px';
+    requestAnimationFrame(animCursor);
+  })();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ring.style.width='48px';ring.style.height='48px';ring.style.borderColor='var(--cyan)';});
+    el.addEventListener('mouseleave',()=>{ring.style.width='30px';ring.style.height='30px';ring.style.borderColor='var(--cyan-dim)';});
+  });
+}
+
+/* PARTICLE CANVAS */
+(function(){
+  const canvas=document.getElementById('particle-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,pts,aid;
+
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+
+  function init(){
+    pts=[];
+    const n=Math.floor(W*H/7500);
+    for(let i=0;i<n;i++){
+      pts.push({
+        x:Math.random()*W, y:Math.random()*H,
+        vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+        r:Math.random()*1.6+.4,
+        a:Math.random()*.5+.15,
+        type:Math.random()>.88?'red':'cyan'
+      });
+    }
+  }
+
+  let mox=W/2||600,moy=H/2||400;
+  window.addEventListener('mousemove',e=>{mox=e.clientX;moy=e.clientY;});
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+
+    /* lines */
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<100){
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x,pts[i].y);
+          ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle=`rgba(0,210,255,${(1-d/100)*0.1})`;
+          ctx.lineWidth=.5; ctx.stroke();
+        }
+      }
+    }
+
+    /* nodes */
+    pts.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.type==='red'?`rgba(179,27,27,${p.a})`:`rgba(0,210,255,${p.a})`;
+      ctx.fill();
+    });
+
+    /* mouse */
+    pts.forEach(p=>{
+      const dx=p.x-mox,dy=p.y-moy,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<90){p.vx+=dx/d*.12;p.vy+=dy/d*.12;}
+      p.vx*=.988;p.vy*=.988;
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    });
+
+    aid=requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize',()=>{cancelAnimationFrame(aid);resize();init();frame();});
+  resize();init();frame();
+})();
+
+/* SCROLL REVEAL */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* NAV */
+window.addEventListener('scroll',()=>{
+  const isMobile = window.innerWidth <= 960;
+  document.getElementById('navbar').style.padding = window.scrollY>60
+    ? (isMobile ? '.6rem 1.5rem' : '.7rem 3rem')
+    : (isMobile ? '.9rem 1.5rem' : '1.1rem 3rem');
+});
+
+function openMob(){document.getElementById('mobileNav').classList.add('open');}
+function closeMob(){document.getElementById('mobileNav').classList.remove('open');}
+</script>
+</body>
+</html>
